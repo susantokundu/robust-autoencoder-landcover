@@ -1,0 +1,26 @@
+2025-07-01 12:02:24,452 - INFO - DDPM System started at: 2025-07-01T12:02:24.452298
+2025-07-01 12:02:24,455 - INFO - 
+=== System Resource Check ===
+2025-07-01 12:02:24,456 - INFO - Using device: cpu
+2025-07-01 12:02:24,460 - INFO - 
+CPU/RAM Details:
+2025-07-01 12:02:24,460 - INFO - - Physical Cores: 2
+2025-07-01 12:02:24,461 - INFO - - Logical Cores: 4
+2025-07-01 12:02:24,462 - INFO - - Total RAM: 15.88GB
+2025-07-01 12:02:24,463 - INFO - - Available RAM: 8.54GB
+2025-07-01 12:02:24,464 - INFO - - Used RAM: 7.33GB (46.2%)
+2025-07-01 12:02:24,464 - INFO - ==========================
+
+2025-07-01 12:02:24,467 - INFO - Step 'system_check' metrics - CPU: 50.0%, Memory: 7509.69MB
+2025-07-01 12:02:24,470 - INFO - Step 'pre_data_loading' metrics - CPU: 0.0%, Memory: 7509.69MB
+2025-07-01 12:02:24,539 - INFO - Step 'post_data_loading' metrics - CPU: 62.5%, Memory: 7530.01MB
+2025-07-01 12:02:24,542 - INFO - Step 'pre_preprocessing' metrics - CPU: 25.0%, Memory: 7530.01MB
+2025-07-01 12:02:24,556 - INFO - Step 'post_preprocessing' metrics - CPU: 66.7%, Memory: 7495.24MB
+2025-07-01 12:02:24,560 - INFO - Step 'pre_model_setup' metrics - CPU: 0.0%, Memory: 7495.24MB
+2025-07-01 12:02:24,631 - INFO - Step 'post_model_setup' metrics - CPU: 62.5%, Memory: 7505.80MB
+2025-07-01 12:02:24,633 - INFO - Step 'pre_ddpm_prediction' metrics - CPU: 0.0%, Memory: 7505.80MB
+2025-07-01 12:02:24,634 - ERROR - Processing failed: name 'device' is not defined
+2025-07-01 12:02:24,634 - INFO - DDPM System ended at: 2025-07-01T12:02:24.634915
+2025-07-01 12:02:24,635 - INFO - Total execution time: 0.18 seconds
+2025-07-01 12:02:24,635 - INFO - Average CPU usage: 33.34%
+2025-07-01 12:02:24,636 - INFO - Peak memory usage: 7530.01MB

@@ -1,0 +1,234 @@
+
+=== Starting 1993 Land Cover Classification with k=4 ===
+
+=== Land Cover Classification Pipeline Started ===
+
+[1/7] Loading and preprocessing input image...
+Input dimensions: Height=1173, Width=2068, Bands=7
+
+Input Image Pixel Statistics:
+--------------------------------------------------
+Total pixels: 2425764
+Valid pixels: 1426259 (58.7963%)
+NoData pixels: 999505 (41.2037%)
+--------------------------------------------------
+
+[2/7] Initializing autoencoder model...
+
+[3/7] Training autoencoder...
+Epoch 1: Loss improved to 0.018085 - Model saved
+Epoch 1/50 | Loss: 0.018085 | Time: 24.21s
+Epoch 2: Loss improved to 0.006111 - Model saved
+Epoch 2/50 | Loss: 0.006111 | Time: 23.25s
+Epoch 3: Loss improved to 0.004707 - Model saved
+Epoch 3/50 | Loss: 0.004707 | Time: 34.09s
+Epoch 4: Loss improved to 0.004259 - Model saved
+Epoch 4/50 | Loss: 0.004259 | Time: 38.87s
+Epoch 5: Loss improved to 0.003945 - Model saved
+Epoch 5/50 | Loss: 0.003945 | Time: 45.69s
+Epoch 6: Loss improved to 0.003814 - Model saved
+Epoch 6/50 | Loss: 0.003814 | Time: 52.36s
+Epoch 7: Loss improved to 0.003708 - Model saved
+Epoch 7/50 | Loss: 0.003708 | Time: 51.15s
+Epoch 8: Loss improved to 0.003617 - Model saved
+Epoch 8/50 | Loss: 0.003617 | Time: 51.00s
+Epoch 9: Loss improved to 0.003485 - Model saved
+Epoch 9/50 | Loss: 0.003485 | Time: 51.32s
+Epoch 10: Loss improved to 0.003446 - Model saved
+Epoch 10/50 | Loss: 0.003446 | Time: 53.30s
+Epoch 11: Loss improved to 0.003352 - Model saved
+Epoch 11/50 | Loss: 0.003352 | Time: 50.63s
+Epoch 12: Loss improved to 0.003261 - Model saved
+Epoch 12/50 | Loss: 0.003261 | Time: 50.67s
+Epoch 13: Loss improved to 0.003082 - Model saved
+Epoch 13/50 | Loss: 0.003082 | Time: 50.84s
+Epoch 14: Loss improved to 0.002987 - Model saved
+Epoch 14/50 | Loss: 0.002987 | Time: 51.60s
+Epoch 15: Loss improved to 0.002919 - Model saved
+Epoch 15/50 | Loss: 0.002919 | Time: 51.18s
+Epoch 16: Loss improved to 0.002901 - Model saved
+Epoch 16/50 | Loss: 0.002901 | Time: 50.91s
+Epoch 17: Loss improved to 0.002757 - Model saved
+Epoch 17/50 | Loss: 0.002757 | Time: 51.97s
+Epoch 18: Loss improved to 0.002718 - Model saved
+Epoch 18/50 | Loss: 0.002718 | Time: 52.51s
+Epoch 19: Loss improved to 0.002604 - Model saved
+Epoch 19/50 | Loss: 0.002604 | Time: 52.41s
+Epoch 20: Loss improved to 0.002591 - Model saved
+Epoch 20/50 | Loss: 0.002591 | Time: 52.78s
+Epoch 21: Loss improved to 0.002550 - Model saved
+Epoch 21/50 | Loss: 0.002550 | Time: 52.95s
+Epoch 22: Loss improved to 0.002496 - Model saved
+Epoch 22/50 | Loss: 0.002496 | Time: 51.15s
+Epoch 23: Loss improved to 0.002428 - Model saved
+Epoch 23/50 | Loss: 0.002428 | Time: 51.79s
+Epoch 24: Loss improved to 0.002342 - Model saved
+Epoch 24/50 | Loss: 0.002342 | Time: 52.93s
+Epoch 25: Loss improved to 0.002327 - Model saved
+Epoch 25/50 | Loss: 0.002327 | Time: 54.62s
+Epoch 26: Loss improved to 0.002288 - Model saved
+Epoch 26/50 | Loss: 0.002288 | Time: 54.06s
+Epoch 27: Loss improved to 0.002215 - Model saved
+Epoch 27/50 | Loss: 0.002215 | Time: 55.32s
+Epoch 28: Loss improved to 0.002198 - Model saved
+Epoch 28/50 | Loss: 0.002198 | Time: 55.75s
+Epoch 29: No improvement (1/5)
+Epoch 29/50 | Loss: 0.002217 | Time: 59.85s
+Epoch 30: Loss improved to 0.002161 - Model saved
+Epoch 30/50 | Loss: 0.002161 | Time: 57.64s
+Epoch 31: Loss improved to 0.002114 - Model saved
+Epoch 31/50 | Loss: 0.002114 | Time: 56.91s
+Epoch 32: No improvement (1/5)
+Epoch 32/50 | Loss: 0.002133 | Time: 56.92s
+Epoch 33: Loss improved to 0.002048 - Model saved
+Epoch 33/50 | Loss: 0.002048 | Time: 53.19s
+Epoch 34: No improvement (1/5)
+Epoch 34/50 | Loss: 0.002076 | Time: 56.14s
+Epoch 35: Loss improved to 0.002021 - Model saved
+Epoch 35/50 | Loss: 0.002021 | Time: 56.19s
+Epoch 36: No improvement (1/5)
+Epoch 36/50 | Loss: 0.002030 | Time: 57.11s
+Epoch 37: Loss improved to 0.002017 - Model saved
+Epoch 37/50 | Loss: 0.002017 | Time: 60.63s
+Epoch 38: Loss improved to 0.002015 - Model saved
+Epoch 38/50 | Loss: 0.002015 | Time: 85.21s
+Epoch 39: Loss improved to 0.001966 - Model saved
+Epoch 39/50 | Loss: 0.001966 | Time: 87.32s
+Epoch 40: Loss improved to 0.001966 - Model saved
+Epoch 40/50 | Loss: 0.001966 | Time: 94.84s
+Epoch 41: No improvement (1/5)
+Epoch 41/50 | Loss: 0.001983 | Time: 63.50s
+Epoch 42: Loss improved to 0.001947 - Model saved
+Epoch 42/50 | Loss: 0.001947 | Time: 62.75s
+Epoch 43: No improvement (1/5)
+Epoch 43/50 | Loss: 0.001973 | Time: 71.52s
+Epoch 44: Loss improved to 0.001922 - Model saved
+Epoch 44/50 | Loss: 0.001922 | Time: 72.40s
+Epoch 45: No improvement (1/5)
+Epoch 45/50 | Loss: 0.001926 | Time: 93.48s
+Epoch 46: No improvement (2/5)
+Epoch 46/50 | Loss: 0.001944 | Time: 87.40s
+Epoch 47: Loss improved to 0.001902 - Model saved
+Epoch 47/50 | Loss: 0.001902 | Time: 72.01s
+Epoch 48: Loss improved to 0.001892 - Model saved
+Epoch 48/50 | Loss: 0.001892 | Time: 68.16s
+Epoch 49: Loss improved to 0.001862 - Model saved
+Epoch 49/50 | Loss: 0.001862 | Time: 62.20s
+Epoch 50: No improvement (1/5)
+Epoch 50/50 | Loss: 0.001888 | Time: 78.70s
+
+[4/7] Generating latent features...
+Saved latent space to D:/SUS/DCP/lc_1/outputs/1993_latent4.tif
+
+[5/7] Running K-Means clustering (k=4)...
+
+KNN Clustering Metrics:
+- Silhouette Score: 0.3308 (Higher=Better)
+- Calinski-Harabasz Index: 2456.61 (Higher=Better)
+- Davies-Bouldin Index: 1.0200 (Lower=Better)
+Saved 7-band results to D:/SUS/DCP/lc_1/outputs/1993_rae_knn4.tif
+Saved single-band results to D:/SUS/DCP/lc_1/outputs/1993_rae_knn4_band1.tif
+
+K-Means Classification Pixel Counts:
+----------------------------------------
+Class      Pixels          Percentage     
+----------------------------------------
+Class 0     291523          12.0178%
+Class 1     866298          35.7124%
+Class 2     29573           1.2191%
+Class 3     238865          9.8470%
+NoData     999505          41.2037%
+----------------------------------------
+Total pixels: 2425764
+Valid pixels: 1426259 (58.7963%)
+
+[6/7] Running GMM clustering (k=4)...
+
+GMM Clustering Metrics:
+- Silhouette Score: 0.3697 (Higher=Better)
+- Calinski-Harabasz Index: 2122.60 (Higher=Better)
+- Davies-Bouldin Index: 0.9128 (Lower=Better)
+Saved 7-band results to D:/SUS/DCP/lc_1/outputs/1993_rae_gmm4.tif
+Saved single-band results to D:/SUS/DCP/lc_1/outputs/1993_rae_gmm4_band1.tif
+
+GMM Classification Pixel Counts:
+----------------------------------------
+Class      Pixels          Percentage     
+----------------------------------------
+Class 0     85567           3.5274%
+Class 1     1160525         47.8416%
+Class 2     42071           1.7343%
+Class 3     138096          5.6929%
+NoData     999505          41.2037%
+----------------------------------------
+Total pixels: 2425764
+Valid pixels: 1426259 (58.7963%)
+
+[7/7] Running sequential K-Means + GMM clustering (k=4)...
+
+Hybrid Clustering Metrics:
+- Silhouette Score: 0.3714 (Higher=Better)
+- Calinski-Harabasz Index: 2283.50 (Higher=Better)
+- Davies-Bouldin Index: 0.9733 (Lower=Better)
+Saved 7-band results to D:/SUS/DCP/lc_1/outputs/1993_rae_knn-gmm4.tif
+Saved single-band results to D:/SUS/DCP/lc_1/outputs/1993_rae_knn-gmm4_band1.tif
+
+Hybrid Classification Pixel Counts:
+----------------------------------------
+Class      Pixels          Percentage     
+----------------------------------------
+Class 0     145642          6.0040%
+Class 1     1086466         44.7886%
+Class 2     45882           1.8914%
+Class 3     148269          6.1123%
+NoData     999505          41.2037%
+----------------------------------------
+Total pixels: 2425764
+Valid pixels: 1426259 (58.7963%)
+
+Generating visualizations...
+Saved latent visualization to D:/SUS/DCP/lc_1/outputs/1993_latent_KMeans.png
+Saved latent visualization to D:/SUS/DCP/lc_1/outputs/1993_latent_GMM.png
+Saved latent visualization to D:/SUS/DCP/lc_1/outputs/1993_latent_Hybrid.png
+
+=== Final Report ===
+
+Total processing time: 6274.41 seconds
+
+Verifying output geometries:
+- KNN (k=4) (7-band) geometry valid: (1173, 2068, 7)
+- GMM (k=4) (7-band) geometry valid: (1173, 2068, 7)
+- Hybrid (k=4) (7-band) geometry valid: (1173, 2068, 7)
+- KNN (k=4) (1-band) geometry valid: (1173, 2068, 1)
+- GMM (k=4) (1-band) geometry valid: (1173, 2068, 1)
+- Hybrid (k=4) (1-band) geometry valid: (1173, 2068, 1)
+- Latent space geometry valid: (1173, 2068, 10)
+
+=== Spatial Geometry Validation Successful ===
+
+=== Clustering Performance Summary ===
+
+Best performing method by metric:
+- Silhouette Score: Hybrid (0.3714)
+- Calinski-Harabasz: KNN (2456.61)
+- Davies-Bouldin: GMM (0.9128)
+
+Output Files Generated:
+
+Multi-band (7-band) outputs:
+- K-Means: D:/SUS/DCP/lc_1/outputs/1993_rae_knn4.tif
+- GMM: D:/SUS/DCP/lc_1/outputs/1993_rae_gmm4.tif
+- Hybrid: D:/SUS/DCP/lc_1/outputs/1993_rae_knn-gmm4.tif
+
+Single-band outputs:
+- K-Means: D:/SUS/DCP/lc_1/outputs/1993_rae_knn4_band1.tif
+- GMM: D:/SUS/DCP/lc_1/outputs/1993_rae_gmm4_band1.tif
+- Hybrid: D:/SUS/DCP/lc_1/outputs/1993_rae_knn-gmm4_band1.tif
+
+Latent space: D:/SUS/DCP/lc_1/outputs/1993_latent4.tif
+
+Pixel report: D:/SUS/DCP/lc_1/outputs/1993_4_pixel_report.txt
+
+Console log: D:/SUS/DCP/lc_1/outputs/1993_4_log.txt
+
+=== Processing Complete ===

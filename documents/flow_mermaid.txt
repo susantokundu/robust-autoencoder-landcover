@@ -1,0 +1,35 @@
+flowchart TD
+    A["[A]
+    Start: Load Data (Train/Test TIFF Images)"] --> B["[B]
+    Extract Spectral-Spatial Patches 
+    (Local Neighbourhood)"]
+    B --> C["[C]
+    Feed patches into SpectralTransformer"]
+    C --> D["[D]
+    Self-Attention: 
+    Learn Spectral-Spatial Relationships"]
+    D --> E["[E]
+    Multi-Head Attention: Capture Diverse Features"]
+    E --> F["[F]
+    Feedforward Network: 
+    Non-linear Mapping"]
+    F --> G["[G]
+    Output: 
+    Class Scores per Pixel"]
+    G --> H{"[H]
+    Training Phase?"}
+    H -- "Yes" --> I["[I]
+    Calculate Loss and Backpropagation"]
+    I --> J["[J]
+    Update Transformer Weights"]
+    H -- "No" --> K["[K]
+    Prediction Phase"]
+    K --> L["[L]
+    Generate Predicted Land Cover Map"]
+    L --> M["[M]
+    Compute Metrics: 
+    OA, Kappa, UA, PA"]
+    M --> N["[N]
+    Save Predictions and Results"]
+    N --> O["[N]
+    End"]

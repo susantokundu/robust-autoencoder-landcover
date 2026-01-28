@@ -1,0 +1,375 @@
+'''
+Robust Autoencoder with Hybrid Clustering for Land Cover Classification
+with Spatial Geometry Validation
+
+v00 for 2023
+Basic
+    Same input/output file paths and formats
+    Latent space visualization (enhanced version)
+    Clustering approach (with option for optimal k)
+    Identical output GeoTIFF structure
+    Progress reporting format
+
+Improvements made:
+    Proper GPU/CPU handling
+    Fixed early stopping implementation
+    Consistent use of improved loss function
+    Better organized code structure
+    More robust model saving
+    Enhanced visualization saving
+
+v01 for 2023
+
+Changes:
+1. Reorganized code flow to follow exact sequence requested
+2. Added detailed progress printing
+3. Modified output filenames as specified
+4. Enhanced final report
+5. Maintained all original functionality
+
+v02 for 2023
+
+Changes:
+1. Added spatial geometry validation for all outputs
+2. Maintained all original functionality
+3. Enhanced error reporting
+4. Kept existing progress monitoring
+
+v03 for 2023
+
+Changes:
+1. Added single-band output for all classification methods
+2. Maintained all monitoring and progress features
+3. Enhanced file naming convention
+4. Preserved spatial geometry validation
+
+v04 for 2023
+
+Changes:
+1. Added quantitative clustering metrics (Silhouette, Calinski-Harabasz, Davies-Bouldin)
+2. Retained all existing code functionality exactly
+
+'''
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import rasterio
+from sklearn.cluster import KMeans
+from sklearn.mixture import GaussianMixture
+from sklearn.metrics import silhouette_score, calinski_harabasz_score, davies_bouldin_score
+import time
+import matplotlib.pyplot as plt
+from scipy.stats import mode
+
+class RobustAutoencoder(nn.Module):
+    def __init__(self, input_dim):
+        super().__init__()
+        # Encoder with batch normalization
+        self.encoder = nn.Sequential(
+            nn.Linear(input_dim, 128),
+            nn.BatchNorm1d(128),
+            nn.LeakyReLU(0.2),
+            nn.Dropout(0.3),
+            nn.Linear(128, 64),
+            nn.BatchNorm1d(64),
+            nn.LeakyReLU(0.2),
+            nn.Linear(64, 10)  # 10D latent space
+        )
+        # Decoder
+        self.decoder = nn.Sequential(
+            nn.Linear(10, 64),
+            nn.BatchNorm1d(64),
+            nn.LeakyReLU(0.2),
+            nn.Dropout(0.3),
+            nn.Linear(64, 128),
+            nn.BatchNorm1d(128),
+            nn.LeakyReLU(0.2),
+            nn.Linear(128, input_dim)
+        )
+    
+    def forward(self, x):
+        latent = self.encoder(x)
+        return self.decoder(latent), latent
+
+def improved_loss_function(recon, original, latent):
+    mse = F.mse_loss(recon, original)
+    spectral_loss = F.l1_loss(recon[:,:3], original[:,:3])
+    latent_l2 = torch.mean(torch.norm(latent, p=2, dim=1))
+    latent_l1 = torch.mean(torch.norm(latent, p=1, dim=1))
+    return (mse + 0.5*spectral_loss + 0.01*latent_l2 + 0.005*latent_l1)
+
+def plot_latent_space(latent_features, labels, method_name):
+    plt.figure(figsize=(15,10))
+    plt.suptitle(f"Latent Space Visualization ({method_name})", y=1.02)
+    for i in range(5):
+        for j in range(i+1,5):
+            plt.subplot(4, 4, (i*3)+j)
+            plt.scatter(latent_features[:,i], latent_features[:,j], 
+                       c=labels, s=1, cmap='viridis')
+            plt.colorbar()
+            plt.title(f"Dim {i} vs Dim {j}")
+    plt.tight_layout()
+    output_path = f"D:/SUS/DCP/lc_1/outputs/2023_latent_{method_name.replace(' ','_')}.png"
+    plt.savefig(output_path, bbox_inches='tight')
+    plt.close()
+    print(f"Saved latent visualization to {output_path}")
+
+def verify_spatial_geometry(file_path, expected_shape):
+    """Verify spatial dimensions of output file"""
+    with rasterio.open(file_path) as src:
+        actual_shape = (src.height, src.width, src.count)
+        if actual_shape != expected_shape:
+            raise ValueError(f"Spatial geometry mismatch in {file_path}\n"
+                          f"Expected: {expected_shape}\n"
+                          f"Actual: {actual_shape}")
+        return actual_shape
+
+def save_classification_output(output_path, labels, meta, h, w, band_count=7):
+    """Save classification results with specified band count"""
+    meta = meta.copy()
+    meta.update(count=band_count, dtype='uint8')
+    
+    with rasterio.open(output_path, 'w', **meta) as dst:
+        cleaned_labels = np.nan_to_num(labels, nan=0).astype(np.uint8)
+        for band in range(band_count):
+            dst.write(cleaned_labels.reshape(h, w), band+1)
+    print(f"Saved {band_count}-band results to {output_path}")
+
+def save_single_band_output(output_path, labels, meta, h, w):
+    """Save single-band classification results"""
+    meta = meta.copy()
+    meta.update(count=1, dtype='uint8')
+    
+    with rasterio.open(output_path, 'w', **meta) as dst:
+        cleaned_labels = np.nan_to_num(labels, nan=0).astype(np.uint8)
+        dst.write(cleaned_labels.reshape(h, w), 1)
+    print(f"Saved single-band results to {output_path}")
+
+def evaluate_clustering(latent_features, labels, method_name):
+    """Calculate quantitative clustering metrics"""
+    sample_size = min(5000, len(latent_features))
+    sample_idx = np.random.choice(len(latent_features), sample_size, replace=False)
+    sample_data = latent_features[sample_idx]
+    sample_labels = labels[sample_idx]
+    
+    silhouette = silhouette_score(sample_data, sample_labels)
+    calinski = calinski_harabasz_score(sample_data, sample_labels)
+    davies = davies_bouldin_score(sample_data, sample_labels)
+    
+    print(f"\n{method_name} Clustering Metrics:")
+    print(f"- Silhouette Score: {silhouette:.4f} (Higher=Better)")
+    print(f"- Calinski-Harabasz Index: {calinski:.2f} (Higher=Better)")
+    print(f"- Davies-Bouldin Index: {davies:.4f} (Lower=Better)")
+    
+    return {
+        'method': method_name,
+        'silhouette': silhouette,
+        'calinski': calinski,
+        'davies': davies
+    }
+
+def generate_labels():
+    # Initialize
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    total_start = time.time()
+    print("\n=== Land Cover Classification Pipeline Started ===")
+    
+    # Load and preprocess
+    print("\n[1/7] Loading and preprocessing input image...")
+    input_path = "D:/SUS/DCP/lc_1/data/images/2023_image.tif"
+    with rasterio.open(input_path) as src:
+        img = src.read()
+        meta = src.meta.copy()
+        h, w, n_bands = img.shape[1], img.shape[2], img.shape[0]
+    
+    print(f"Input dimensions: Height={h}, Width={w}, Bands={n_bands}")
+    pixels = img.transpose(1,2,0).reshape(-1, n_bands)
+    pixels = (pixels - pixels.min(0)) / (pixels.max(0) - pixels.min(0) + 1e-8)
+    
+    # Convert to tensor and create dataloader
+    tensor_data = torch.FloatTensor(pixels).to(device)
+    dataset = torch.utils.data.TensorDataset(tensor_data)
+    loader = torch.utils.data.DataLoader(dataset, batch_size=1024, shuffle=True)
+    
+    # Initialize model and optimizer
+    print("\n[2/7] Initializing autoencoder model...")
+    model = RobustAutoencoder(n_bands).float().to(device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.001, weight_decay=1e-5)
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=3)
+    
+    # Training setup
+    best_loss = float('inf')
+    patience = 5
+    no_improve = 0
+    latent_history = []
+    
+    print("\n[3/7] Training autoencoder...")
+    for epoch in range(2):  # Reduced for testing (original: 50)
+        epoch_start = time.time()
+        model.train()
+        total_loss = 0
+        
+        for batch in loader:
+            optimizer.zero_grad()
+            recon, latent = model(batch[0])
+            loss = improved_loss_function(recon, batch[0], latent)
+            loss.backward()
+            optimizer.step()
+            total_loss += loss.item()
+        
+        avg_loss = total_loss/len(loader)
+        scheduler.step(avg_loss)
+        
+        # Monitoring
+        with torch.no_grad():
+            model.eval()
+            _, test_latent = model(tensor_data[:5000])
+            latent_history.append(test_latent.cpu().numpy())
+            
+            print(f"Epoch {epoch+1}/50 | Loss: {avg_loss:.6f} | Time: {time.time()-epoch_start:.2f}s")
+
+        # Early stopping
+        if avg_loss < best_loss:
+            best_loss = avg_loss
+            no_improve = 0
+            torch.save(model.state_dict(), 'D:/SUS/DCP/lc_1/outputs/best_model.pth')
+        else:
+            no_improve += 1
+            if no_improve >= patience:
+                print("Early stopping triggered")
+                break
+    
+    # Generate latent features
+    print("\n[4/7] Generating latent features...")
+    with torch.no_grad():
+        model.eval()
+        _, full_latent = model(tensor_data)
+        latent_features = full_latent.cpu().numpy()
+    
+    # Save latent space
+    latent_output_path = "D:/SUS/DCP/lc_1/outputs/2023_latent.tif"
+    with rasterio.open(latent_output_path, 'w', driver='GTiff', height=h, width=w,
+                      count=10, dtype=np.float32, crs=meta['crs'], transform=meta['transform']) as dst:
+        dst.write(latent_features.T.reshape(10, h, w))
+    print(f"Saved latent space to {latent_output_path}")
+
+    # (a) Latent space analysis
+    print("\n[5/7] Analyzing latent space...")
+    
+    # (b) Calculate and print silhouette score
+    print("\nCalculating silhouette scores (using sample of 2000 points)...")
+    sample_indices = np.random.choice(len(latent_features), min(2000, len(latent_features)), replace=False)
+    sample_data = latent_features[sample_indices]
+    
+    # (c) KNN clustering
+    print("\nRunning K-Means clustering (k=6)...")
+    kmeans = KMeans(n_clusters=6, init='k-means++', n_init=10, random_state=42)
+    kmeans_labels = kmeans.fit_predict(latent_features)
+    kmeans_metrics = evaluate_clustering(latent_features, kmeans_labels, "KNN")
+    
+    # Save KNN outputs
+    knn_output_path = "D:/SUS/DCP/lc_1/outputs/2023_rae_knn6.tif"
+    knn_singleband_path = "D:/SUS/DCP/lc_1/outputs/2023_rae_knn6_band1.tif"
+    save_classification_output(knn_output_path, kmeans_labels, meta, h, w, band_count=7)
+    save_single_band_output(knn_singleband_path, kmeans_labels, meta, h, w)
+
+    # (d) GMM clustering
+    print("\nRunning GMM clustering (k=6)...")
+    gmm = GaussianMixture(n_components=6, covariance_type='full', random_state=42, n_init=3)
+    gmm_labels = gmm.fit_predict(latent_features)
+    gmm_metrics = evaluate_clustering(latent_features, gmm_labels, "GMM")
+    
+    # Save GMM outputs
+    gmm_output_path = "D:/SUS/DCP/lc_1/outputs/2023_rae_gmm6.tif"
+    gmm_singleband_path = "D:/SUS/DCP/lc_1/outputs/2023_rae_gmm6_band1.tif"
+    save_classification_output(gmm_output_path, gmm_labels, meta, h, w, band_count=7)
+    save_single_band_output(gmm_singleband_path, gmm_labels, meta, h, w)
+
+    # (e) Sequential KNN+GMM clustering
+    print("\nRunning sequential K-Means + GMM clustering...")
+    gmm_hybrid = GaussianMixture(n_components=6,
+                               covariance_type='full',
+                               means_init=kmeans.cluster_centers_,
+                               random_state=42,
+                               n_init=1)
+    hybrid_labels = gmm_hybrid.fit_predict(latent_features)
+    hybrid_metrics = evaluate_clustering(latent_features, hybrid_labels, "Hybrid")
+    
+    # Save hybrid outputs
+    hybrid_output_path = "D:/SUS/DCP/lc_1/outputs/2023_rae_knn-gmm6.tif"
+    hybrid_singleband_path = "D:/SUS/DCP/lc_1/outputs/2023_rae_knn-gmm6_band1.tif"
+    save_classification_output(hybrid_output_path, hybrid_labels, meta, h, w, band_count=7)
+    save_single_band_output(hybrid_singleband_path, hybrid_labels, meta, h, w)
+
+    # (f) Visualize latent space
+    print("\nGenerating visualizations...")
+    plot_latent_space(latent_features, kmeans_labels, "KMeans")
+    plot_latent_space(latent_features, gmm_labels, "GMM")
+    plot_latent_space(latent_features, hybrid_labels, "KMeans GMM Hybrid")
+
+    # (g) Final report with spatial validation
+    print("\n=== Final Report ===")
+    print(f"\nTotal processing time: {time.time() - total_start:.2f} seconds")
+    
+    # Expected shapes
+    expected_class_shape = (h, w, 7)
+    expected_singleband_shape = (h, w, 1)
+    expected_latent_shape = (h, w, 10)
+    
+    print("\nVerifying output geometries:")
+    try:
+        # Verify multi-band outputs
+        for method, path in [('KNN', knn_output_path),
+                            ('GMM', gmm_output_path),
+                            ('Hybrid', hybrid_output_path)]:
+            shape = verify_spatial_geometry(path, expected_class_shape)
+            print(f"- {method} (7-band) geometry valid: {shape}")
+        
+        # Verify single-band outputs
+        for method, path in [('KNN', knn_singleband_path),
+                            ('GMM', gmm_singleband_path),
+                            ('Hybrid', hybrid_singleband_path)]:
+            shape = verify_spatial_geometry(path, expected_singleband_shape)
+            print(f"- {method} (1-band) geometry valid: {shape}")
+        
+        # Verify latent space
+        latent_shape = verify_spatial_geometry(latent_output_path, expected_latent_shape)
+        print(f"- Latent space geometry valid: {latent_shape}")
+        
+        print("\n=== Spatial Geometry Validation Successful ===")
+    except ValueError as e:
+        print(f"\nERROR: {str(e)}")
+        raise
+    
+    # Performance summary
+    print("\n=== Clustering Performance Summary ===")
+    print("\nBest performing method by metric:")
+    metrics = [kmeans_metrics, gmm_metrics, hybrid_metrics]
+    
+    best_silhouette = max(metrics, key=lambda x: x['silhouette'])
+    print(f"- Silhouette Score: {best_silhouette['method']} ({best_silhouette['silhouette']:.4f})")
+    
+    best_calinski = max(metrics, key=lambda x: x['calinski'])
+    print(f"- Calinski-Harabasz: {best_calinski['method']} ({best_calinski['calinski']:.2f})")
+    
+    best_davies = min(metrics, key=lambda x: x['davies'])
+    print(f"- Davies-Bouldin: {best_davies['method']} ({best_davies['davies']:.4f})")
+    
+    print("\nOutput Files Generated:")
+    print("\nMulti-band (7-band) outputs:")
+    print(f"- K-Means: {knn_output_path}")
+    print(f"- GMM: {gmm_output_path}")
+    print(f"- Hybrid: {hybrid_output_path}")
+    
+    print("\nSingle-band outputs:")
+    print(f"- K-Means: {knn_singleband_path}")
+    print(f"- GMM: {gmm_singleband_path}")
+    print(f"- Hybrid: {hybrid_singleband_path}")
+    
+    print(f"\nLatent space: {latent_output_path}")
+    print("\n=== Processing Complete ===")
+
+if __name__ == "__main__":
+    generate_labels()

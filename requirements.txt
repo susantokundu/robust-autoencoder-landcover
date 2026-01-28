@@ -1,0 +1,6 @@
+torch
+torchvision
+rasterio
+numpy
+scikit-learn
+matplotlib

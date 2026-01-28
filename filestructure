@@ -1,0 +1,30 @@
+Folder PATH listing for volume New Volume
+Volume serial number is A88F-8FDC
+D:.
+³   filestructure
+³   flow_mermaid.txt
+³   main.py
+³   requirements.txt
+³   
+ÃÄÄÄdata
+³   ÃÄÄÄimages
+³   ³       1993-146-147.tif
+³   ³       2003-146-147.tif
+³   ³       2013-146-147.tif
+³   ³       2023-146-147.tif
+³   ³       
+³   ÀÄÄÄlabels
+ÃÄÄÄmodels
+³       spectral_transformer.py
+³       __init__.py
+³       
+ÃÄÄÄoutputs
+³   ÃÄÄÄcheckpoints
+³   ÃÄÄÄlogs
+³   ÀÄÄÄresults
+ÀÄÄÄutils
+        data_loader.py
+        metrics.py
+        plot_predictions.py
+        __init__.py
+        
