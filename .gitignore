@@ -1,0 +1,35 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Model checkpoints
+*.pth
+*.pt
+checkpoint_*.pt
+best_model.pth
+
+# Outputs and results
+outputs/
+result/
+performance_plots/
+training_check_*.png
+*.log
+
+# Raster and geospatial data
+*.tif
+*.tiff
+*.aux.xml
+*.csv
+
+# Large images
+*.png
+*.jpg
+
+# Documents (keep only final PDFs if needed)
+*.docx
+*.xlsx
+~$*
+
+# OS files
+.DS_Store
+Thumbs.db
